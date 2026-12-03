@@ -1,172 +1,171 @@
 // src/components/LatestProject.tsx
-import { useRef } from "react";
-import { motion, useInView } from "framer-motion";
-import ElectricBorder from "../bits/ElectricBorder";
+import { useEffect, useState } from "react";
+import { motion, useReducedMotion } from "framer-motion";
+import { FaGooglePlay } from "react-icons/fa6";
 import CountUp from "../bits/CountUp";
+import WordWheel from "../bits/WordWheel";
+import icon from "../assets/wordgetaway/icon.png";
+import s1 from "../assets/wordgetaway/shot1.png";
+import s2 from "../assets/wordgetaway/shot2.png";
+import s3 from "../assets/wordgetaway/shot3.png";
+import s4 from "../assets/wordgetaway/shot4.png";
+import s5 from "../assets/wordgetaway/shot5.png";
 
-const fadeUp = {
-  hidden: { opacity: 0, y: 40 },
-  show: { opacity: 1, y: 0, transition: { duration: 0.7, ease: [0.22, 1, 0.36, 1] } },
-};
-const stagger = {
-  hidden: {},
-  show: { transition: { staggerChildren: 0.12 } },
-};
+const PLAY_URL = "https://play.google.com/store/apps/details?id=com.kelimeyolu.game&hl=en";
+const SHOTS = [s1, s4, s2, s3, s5];
 
-const project = {
-  badge: "Latest",
-  title: "MeinJobs — Job Board & Application Tracker",
-  description:
-    "MeinJobs scrapes thousands of company career pages to surface 25,000+ always-fresh job postings — no middlemen, no stale listings. Users can apply directly on the company website and track every application with a built-in Kanban board, status updates, and notes. Built with Next.js 16, TypeScript, Tailwind CSS, GSAP, Framer Motion, and an Express.js + Supabase backend.",
-  tags: ["Next.js 16", "TypeScript", "Tailwind CSS", "GSAP", "Framer Motion", "Express.js", "Supabase", "REST API"],
-  metrics: ["25k+ Jobs", "Full-Stack", "Live"],
-  link: "https://meinjobsfrontend.vercel.app/",
-};
+const FEATURES = [
+  { title: "No timers", body: "No penalties, no pressure. Play at your own pace." },
+  { title: "Daily puzzle", body: "A fresh puzzle every day, a lucky spin and bonus words." },
+  { title: "Hints & shuffle", body: "Stuck? Reveal a letter or shuffle the wheel." },
+  { title: "Watercolor cities", body: "Each city is revealed with hand-painted style art." },
+];
 
-export default function LatestProject() {
-  const ref = useRef(null);
-  const inView = useInView(ref, { once: true, margin: "-100px" });
+function ScreenshotFan() {
+  const [front, setFront] = useState(0);
+  const [paused, setPaused] = useState(false);
+  const reduce = useReducedMotion();
+
+  useEffect(() => {
+    if (paused || reduce) return;
+    const id = setInterval(() => setFront((f) => (f + 1) % SHOTS.length), 3200);
+    return () => clearInterval(id);
+  }, [paused, reduce]);
 
   return (
-    <section id="latest-project" className="relative py-24 bg-[#060610] overflow-hidden">
-      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[700px] h-[400px] rounded-full bg-cyan-500/5 blur-[140px] pointer-events-none" />
-
-      <div className="max-w-6xl mx-auto px-6" ref={ref}>
-        <motion.div variants={stagger} initial="hidden" animate={inView ? "show" : "hidden"}>
-
-          <motion.div variants={fadeUp} className="flex items-center gap-3 mb-4">
-            <span className="text-xs font-mono text-cyan-400 tracking-widest uppercase">
-              00 / Latest Project
-            </span>
-            <div className="h-px flex-1 bg-gradient-to-r from-cyan-500/30 to-transparent" />
-          </motion.div>
-
-          <motion.h2
-            variants={fadeUp}
-            className="text-4xl md:text-6xl font-black text-white mb-4"
-            style={{ fontFamily: "'Syne', sans-serif" }}
+    <div
+      className="relative h-[460px] sm:h-[540px] w-full grid place-items-center pb-8"
+      onMouseEnter={() => setPaused(true)}
+      onMouseLeave={() => setPaused(false)}
+    >
+      {SHOTS.map((src, i) => {
+        const slot = (i - front + SHOTS.length) % SHOTS.length; // 0 = front
+        const visible = slot < 3;
+        return (
+          <motion.button
+            key={src}
+            onClick={() => setFront((f) => (f + 1) % SHOTS.length)}
+            aria-label={`Screenshot ${i + 1} of ${SHOTS.length}. Show next`}
+            className="col-start-1 row-start-1 w-[220px] sm:w-[258px] aspect-[506/900] rounded-[28px] overflow-hidden bg-card shadow-[0_30px_60px_-25px_rgba(24,38,31,0.5)] border border-white"
+            style={{ zIndex: 10 - slot }}
+            animate={{
+              rotate: slot === 0 ? -2 : slot === 1 ? 7 : slot === 2 ? -10 : 0,
+              x: slot === 0 ? 0 : slot === 1 ? 70 : -70,
+              y: slot === 0 ? 0 : 18,
+              scale: slot === 0 ? 1 : 0.9,
+              opacity: visible ? 1 : 0,
+            }}
+            transition={{ type: "spring", stiffness: 160, damping: 20 }}
+            tabIndex={slot === 0 ? 0 : -1}
           >
-            My Latest{" "}
-            <span className="text-transparent bg-clip-text bg-gradient-to-r from-cyan-400 to-teal-400">
-              Project!
-            </span>
-          </motion.h2>
-          <motion.p variants={fadeUp} className="text-white/40 text-lg mb-14 max-w-xl">
-            Fresh off the workbench — here's what I've been building.
-          </motion.p>
+            <img src={src} alt={`Word Getaway screenshot ${i + 1}`} className="w-full h-full object-cover" draggable={false} />
+          </motion.button>
+        );
+      })}
+      <div className="absolute bottom-0 left-1/2 -translate-x-1/2 flex gap-1.5">
+        {SHOTS.map((_, i) => (
+          <button
+            key={i}
+            onClick={() => setFront(i)}
+            aria-label={`Show screenshot ${i + 1}`}
+            className={`h-2 rounded-full transition-all ${i === front ? "w-6 bg-ink" : "w-2 bg-ink/25"}`}
+          />
+        ))}
+      </div>
+    </div>
+  );
+}
 
-          <motion.div variants={fadeUp} className="flex justify-center">
-            <div className="w-full max-w-[580px]">
-              <ElectricBorder
-                color="#7df9ff"
-                speed={1}
-                chaos={0.32}
-                thickness={1.5}
-                style={{ borderRadius: 22 }}
-              >
-                <div className="relative w-full p-6 md:p-9 bg-gradient-to-br from-[#071c24] via-[#060f18] to-[#040d12] rounded-[22px] overflow-hidden">
-                  {/* Top accent line */}
-                  <div className="absolute top-0 left-0 right-0 h-[1px] bg-gradient-to-r from-transparent via-cyan-400/40 to-transparent" />
+export default function LatestProject() {
+  return (
+    <section id="latest-project" className="relative px-3 sm:px-5 py-16">
+      <div className="relative max-w-7xl mx-auto rounded-[40px] overflow-hidden bg-[linear-gradient(160deg,#fbf1dc_0%,#eef3e6_45%,#dcece6_100%)] border border-line">
+        <div aria-hidden className="absolute -top-24 right-10 w-72 h-72 rounded-full bg-sun/40 blur-3xl" />
 
-                  {/* Radiating glows */}
-                  <div className="absolute -top-16 -right-16 w-64 h-64 rounded-full bg-cyan-400/25 blur-3xl pointer-events-none" />
-                  <div className="absolute -bottom-16 -left-16 w-64 h-64 rounded-full bg-cyan-500/20 blur-3xl pointer-events-none" />
-                  <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-full h-full rounded-[22px] bg-cyan-900/10 pointer-events-none" />
-
-                  {/* Badge */}
-                  <div className="flex items-center gap-2 mb-6">
-                    <span className="inline-flex items-center gap-2 px-3 py-1 text-[0.7rem] font-mono font-bold tracking-widest uppercase text-[#7df9ff] bg-[#7df9ff]/10 border border-[#7df9ff]/25 rounded-full">
-                      <span className="w-1.5 h-1.5 rounded-full bg-[#7df9ff] shadow-[0_0_8px_#7df9ff] animate-pulse" />
-                      {project.badge}
-                    </span>
-                  </div>
-
-                  {/* Title */}
-                  <h3
-                    className="text-white font-black text-2xl md:text-3xl mb-4 leading-tight"
-                    style={{ fontFamily: "'Syne', sans-serif" }}
-                  >
-                    {project.title}
-                  </h3>
-
-                  {/* Description — Fixed Visibility */}
-                  <p className="text-white/90 text-base leading-relaxed mb-6 max-w-2xl">
-                    {project.description}
-                  </p>
-
-                  {/* Animated stats */}
-                  <div className="flex flex-wrap gap-6 mb-7">
-                    <div className="flex flex-col items-start">
-                      <CountUp
-                        to={25000}
-                        suffix="+"
-                        duration={2.2}
-                        className="text-3xl font-black text-[#7df9ff] tabular-nums"
-                      />
-                      <span className="text-xs text-white/35 font-mono mt-1 tracking-widest uppercase">
-                        Jobs Listed
-                      </span>
-                    </div>
-                    <div className="h-10 w-px bg-white/10 self-center hidden sm:block" />
-                    <div className="flex flex-col items-start">
-                      <CountUp
-                        to={8}
-                        suffix="+"
-                        duration={1.5}
-                        className="text-3xl font-black text-[#7df9ff] tabular-nums"
-                      />
-                      <span className="text-xs text-white/35 font-mono mt-1 tracking-widest uppercase">
-                        Tech Stack
-                      </span>
-                    </div>
-                    <div className="h-10 w-px bg-white/10 self-center hidden sm:block" />
-                    <div className="flex flex-col items-start">
-                      <span className="text-3xl font-black text-[#7df9ff]">
-                        Live
-                      </span>
-                      <span className="text-xs text-white/35 font-mono mt-1 tracking-widest uppercase">
-                        Deployed
-                      </span>
-                    </div>
-                  </div>
-
-                  {/* Metrics */}
-                  <div className="flex flex-wrap gap-2 mb-4">
-                    {project.metrics.map((m, i) => (
-                      <span key={i} className="px-3 py-0.5 text-[0.75rem] font-bold rounded-full text-[#7df9ff] bg-[#7df9ff]/10 border border-[#7df9ff]/20">
-                        {m}
-                      </span>
-                    ))}
-                  </div>
-
-                  {/* Tags */}
-                  <div className="flex flex-wrap gap-2 mb-6">
-                    {project.tags.map((t, i) => (
-                      <span key={i} className="px-3 py-1 text-[0.7rem] font-mono text-white/60 bg-white/5 border border-white/10 rounded-full">
-                        {t}
-                      </span>
-                    ))}
-                  </div>
-
-                  {/* CTA */}
-                  <a
-                    href={project.link}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex items-center gap-2 px-8 py-3 text-[0.95rem] font-bold text-[#060610] bg-gradient-to-br from-[#7df9ff] to-[#38bdf8] rounded-xl transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_8px_25px_-5px_rgba(125,249,255,0.5)] active:scale-95"
-                  >
-                    <span>View Project</span>
-                    <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.5}
-                        d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
-                    </svg>
-                  </a>
-                </div>
-              </ElectricBorder>
+        <div className="relative grid lg:grid-cols-[1.05fr_1fr] gap-10 px-6 sm:px-12 pt-14 pb-6 lg:py-16">
+          <div>
+            <div className="flex items-center gap-4 mb-8">
+              <motion.img
+                src={icon}
+                alt="Word Getaway app icon"
+                className="w-20 h-20 rounded-[22px] shadow-[0_14px_30px_-12px_rgba(24,38,31,0.5)]"
+                initial={{ rotate: -12, scale: 0.7, opacity: 0 }}
+                whileInView={{ rotate: -4, scale: 1, opacity: 1 }}
+                viewport={{ once: true }}
+                transition={{ type: "spring", stiffness: 200, damping: 14 }}
+              />
+              <div>
+                <p className="text-teal font-semibold">Latest project, out now</p>
+                <p className="text-ink-2">Android word puzzle, built as Kelimeyolu</p>
+              </div>
             </div>
-          </motion.div>
 
-        </motion.div>
+            <h2 className="display text-[clamp(2.6rem,6vw,4.75rem)] font-extrabold mb-6">
+              Word Getaway, our first Android game
+            </h2>
+            <p className="text-lg text-ink-2 leading-relaxed max-w-[52ch] mb-10">
+              Swipe letters to find words, fill the crossword and travel through the world's most
+              beautiful cities, one puzzle at a time. We designed it to be calm: from Istanbul to Rome,
+              Cairo to Kyoto, with nothing ticking in the corner.
+            </p>
+
+            <dl className="grid grid-cols-3 gap-4 max-w-md mb-10">
+              {[
+                { n: 450, label: "puzzles" },
+                { n: 63, label: "cities" },
+                { n: 7, label: "countries" },
+              ].map((s) => (
+                <div key={s.label}>
+                  <dt className="sr-only">{s.label}</dt>
+                  <dd>
+                    <CountUp to={s.n} duration={1.8} className="block text-[clamp(2rem,4vw,2.75rem)] font-extrabold tracking-[-0.04em] tabular-nums" />
+                    <span className="text-ink-2">{s.label}</span>
+                  </dd>
+                </div>
+              ))}
+            </dl>
+
+            <a
+              href={PLAY_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="group inline-flex items-center gap-3 h-14 pl-5 pr-7 rounded-2xl bg-ink text-paper hover:bg-teal transition-colors"
+            >
+              <FaGooglePlay className="w-5 h-5 transition-transform group-hover:scale-110" />
+              <span className="leading-tight text-left">
+                <span className="block text-[11px] opacity-70">Get it on</span>
+                <span className="block text-lg font-semibold">Google Play</span>
+              </span>
+            </a>
+          </div>
+
+          <ScreenshotFan />
+        </div>
+
+        {/* playable strip */}
+        <div className="relative grid md:grid-cols-[1fr_auto] gap-10 items-center mx-3 sm:mx-5 mb-3 sm:mb-5 p-6 sm:p-10 rounded-[30px] bg-card/85 backdrop-blur border border-line">
+          <div>
+            <h3 className="text-[clamp(1.6rem,3vw,2.25rem)] font-bold tracking-[-0.03em] leading-tight mb-3">
+              Try the core move right here
+            </h3>
+            <p className="text-ink-2 leading-relaxed max-w-[48ch] mb-8">
+              The whole game is one gesture: drag through the letters on the wheel to spell a word.
+              This little version only knows the letters in REACT.
+            </p>
+            <ul className="grid sm:grid-cols-2 gap-x-8 gap-y-5">
+              {FEATURES.map((f) => (
+                <li key={f.title} className="flex gap-3">
+                  <span aria-hidden className="mt-1.5 w-2.5 h-2.5 rounded-full bg-sun ring-4 ring-sun-soft shrink-0" />
+                  <span>
+                    <span className="block font-semibold">{f.title}</span>
+                    <span className="block text-ink-2 text-[15px]">{f.body}</span>
+                  </span>
+                </li>
+              ))}
+            </ul>
+          </div>
+          <WordWheel />
+        </div>
       </div>
     </section>
   );

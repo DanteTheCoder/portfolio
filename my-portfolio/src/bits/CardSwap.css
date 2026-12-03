@@ -11,9 +11,11 @@
   position: absolute;
   top: 50%;
   left: 50%;
-  border-radius: 12px;
-  border: 1px solid rgba(255, 255, 255, 0.12);
-  background: #0d0d1f;
+  border-radius: 22px;
+  border: 1px solid rgba(24, 38, 31, 0.1);
+  background: #fbfcf9;
+  color: #18261f;
+  box-shadow: 0 24px 50px -24px rgba(24, 38, 31, 0.35);
   transform-style: preserve-3d;
   will-change: transform;
   backface-visibility: hidden;

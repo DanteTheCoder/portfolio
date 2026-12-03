@@ -1,33 +1,109 @@
 /* src/index.css */
+@import url("https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,300..800&display=swap");
 @import "tailwindcss";
-@import url("https://fonts.googleapis.com/css2?family=Syne:wght@400;700;800;900&family=Space+Mono:wght@400;700&display=swap");
+
+@theme {
+  --color-paper: #f2f5ef;
+  --color-paper-2: #e7ede4;
+  --color-card: #fbfcf9;
+  --color-ink: #18261f;
+  --color-ink-2: #46544c;
+  --color-ink-3: #7a857e;
+  --color-line: rgba(24, 38, 31, 0.12);
+  --color-teal: #2b8a84;
+  --color-teal-soft: #d4e9e5;
+  --color-sun: #f4c042;
+  --color-sun-soft: #fbe9b5;
+  --color-rose: #e98e7a;
+  --color-rose-soft: #f8ddd5;
+  --font-sans: "Bricolage Grotesque", ui-sans-serif, system-ui, sans-serif;
+  --shadow-tile: 0 1px 0 #fff inset, 0 5px 0 #d9dfd3, 0 10px 24px -8px rgba(24, 38, 31, 0.25);
+}
 
 * {
   box-sizing: border-box;
 }
 
 html {
-  scroll-behavior: smooth;
   -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
 }
 
 body {
-  background: #060610;
-  font-family: "Syne", sans-serif;
+  margin: 0;
+  background: var(--color-paper);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
   overflow-x: hidden;
 }
 
-/* Custom scrollbar */
+::selection {
+  background: var(--color-sun);
+  color: var(--color-ink);
+}
+
+:focus-visible {
+  outline: 2.5px solid var(--color-teal);
+  outline-offset: 3px;
+  border-radius: 6px;
+}
+
 ::-webkit-scrollbar {
-  width: 4px;
+  width: 8px;
 }
 ::-webkit-scrollbar-track {
-  background: #060610;
+  background: var(--color-paper);
 }
 ::-webkit-scrollbar-thumb {
-  background: #7c3aed40;
-  border-radius: 2px;
+  background: #c6cfc6;
+  border-radius: 8px;
 }
-::-webkit-scrollbar-thumb:hover {
-  background: #7c3aed80;
+
+.display {
+  font-variation-settings: "opsz" 96;
+  letter-spacing: -0.035em;
+  line-height: 0.95;
+}
+
+/* Letter tile, borrowed from the game */
+.tile {
+  background: linear-gradient(180deg, #ffffff 0%, #f6f8f3 100%);
+  box-shadow: var(--shadow-tile);
+  border-radius: 14px;
+  color: var(--color-ink);
+  font-weight: 750;
+}
+
+@keyframes marquee {
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+@keyframes drift {
+  0%,
+  100% {
+    transform: translate(0, 0) scale(1);
+  }
+  50% {
+    transform: translate(40px, -30px) scale(1.08);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
 }

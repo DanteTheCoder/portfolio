@@ -1,76 +1,62 @@
 // src/components/Experience.tsx
-import { useRef, useEffect } from "react";
-import { motion, useInView } from "framer-motion";
+import { useEffect, useRef } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 
 gsap.registerPlugin(ScrollTrigger);
 
-const fadeUp = {
-  hidden: { opacity: 0, y: 40 },
-  show: { opacity: 1, y: 0, transition: { duration: 0.7, ease: [0.22, 1, 0.36, 1] } },
-};
-
-const stagger = {
-  hidden: {},
-  show: { transition: { staggerChildren: 0.12 } },
-};
-
 const experiences = [
   {
-    role: "Front End Developer | React & Next.js",
+    role: "Front End Developer, React & Next.js",
     company: "ILA Europe e.V.",
-    location: "Mainz, Germany",
-    period: "03/2024 – Present",
+    location: "Cologne, Germany",
+    period: "Mar 2024 – now",
     current: true,
+    wins: [
+      { n: "+33%", l: "donations" },
+      { n: "+19%", l: "donors" },
+      { n: "+24%", l: "ad performance" },
+    ],
     highlights: [
-      "Rebuilt org website from legacy PHP to Next.js with a fully integrated headless CMS (donations, SEO, multilingual content)",
-      "Implemented secure user system with two-factor authentication and multi-language / multi-currency support",
-      "Developed e-commerce functionality with seamless PayPal & Stripe payment integration",
-      "Integrated Google & Meta marketing tools, resulting in 24% increase in ad performance",
-      "Built internal Next.js app for personnel — donor communication (SMS, WhatsApp) and data tracking",
-      "Developed automation tools (Python-based) for media processing and internal workflows, increasing operational efficiency by ~25%.",
-      "Configured GitLab CI/CD pipeline, reducing manual deployment effort significantly",
-      "Contributed to 33% increase in donations and 19% rise in donor count year-over-year",
-      "Collaborated on data visualization and CRM interfaces for efficient donor management.",
+      "Rebuilt the organisation's website from legacy PHP to Next.js with a fully integrated headless CMS (donations, SEO, multilingual content)",
+      "Implemented a secure user system with two-factor authentication and multi-language / multi-currency support",
+      "Developed e-commerce with PayPal & Stripe payment integration",
+      "Integrated Google & Meta marketing tools, lifting ad performance by 24%",
+      "Built an internal Next.js app for staff: donor communication over SMS and WhatsApp, plus data tracking",
+      "Wrote Python automation for media processing and internal workflows, raising efficiency by ~25%",
+      "Configured a GitLab CI/CD pipeline that removed most manual deployment work",
+      "Collaborated on data visualisation and CRM interfaces for donor management",
     ],
   },
   {
     role: "Front End Developer & Data Analyst",
     company: "Aurora Bilişim",
     location: "Istanbul, Turkey",
-    period: "06/2022 – 03/2024",
+    period: "Jun 2022 – Mar 2024",
     current: false,
+    wins: [],
     highlights: [
-      "Built and maintained web applications using React and Next.js, integrating RESTful APIs",
-      "Performed data analysis and visualization with PostgreSQL and Metabase for business decisions",
+      "Built and maintained web applications with React and Next.js, integrating RESTful APIs",
+      "Analysed and visualised data with PostgreSQL and Metabase to support business decisions",
       "Developed interactive dashboards for internal reporting and performance tracking",
-      "Optimized UI and performance of existing web applications",
-      "Collaborated with design and backend teams to deliver consistent UX",
+      "Optimised UI and performance of existing web applications",
+      "Worked with design and backend teams to keep the UX consistent",
     ],
   },
 ];
 
 export default function Experience() {
-  const ref = useRef(null);
   const lineRef = useRef<HTMLDivElement>(null);
-  const inView = useInView(ref, { once: true, margin: "-100px" });
 
   useEffect(() => {
-    if (!lineRef.current) return;
     const ctx = gsap.context(() => {
       gsap.fromTo(
         lineRef.current,
-        { scaleY: 0, transformOrigin: "top center" },
+        { scaleY: 0 },
         {
           scaleY: 1,
           ease: "none",
-          scrollTrigger: {
-            trigger: lineRef.current,
-            start: "top 70%",
-            end: "bottom 30%",
-            scrub: 1.5,
-          },
+          scrollTrigger: { trigger: lineRef.current, start: "top 70%", end: "bottom 60%", scrub: 1 },
         }
       );
     });
@@ -78,91 +64,62 @@ export default function Experience() {
   }, []);
 
   return (
-    <section id="experience" className="relative py-16 bg-[#060610] overflow-hidden">
-      <div className="absolute top-0 left-0 w-[500px] h-[500px] rounded-full bg-violet-900/8 blur-[120px] pointer-events-none" />
+    <section id="experience" className="relative py-28 bg-paper-2/60">
+      <div className="max-w-6xl mx-auto px-5 sm:px-8">
+        <h2 className="display text-[clamp(2.6rem,6vw,4.5rem)] font-extrabold mb-4">Where I've worked</h2>
+        <p className="text-lg text-ink-2 mb-16 max-w-[50ch]">Four years of shipping frontends that move real numbers.</p>
 
-      <div className="max-w-6xl mx-auto px-6" ref={ref}>
-        <motion.div variants={stagger} initial="hidden" animate={inView ? "show" : "hidden"}>
+        <div className="relative pl-8 sm:pl-12">
+          <div className="absolute left-[7px] sm:left-[15px] top-2 bottom-2 w-[3px] rounded-full bg-line" />
+          <div ref={lineRef} className="absolute left-[7px] sm:left-[15px] top-2 bottom-2 w-[3px] rounded-full bg-teal origin-top" />
 
-          {/* Label */}
-          <motion.div variants={fadeUp} className="flex items-center gap-3 mb-4">
-            <span className="text-xs font-mono text-violet-400 tracking-widest uppercase">02 / Experience</span>
-            <div className="h-px flex-1 bg-gradient-to-r from-violet-500/30 to-transparent" />
-          </motion.div>
-
-          {/* Heading */}
-          <motion.h2
-            variants={fadeUp}
-            className="text-4xl md:text-6xl font-black text-white mb-4"
-            style={{ fontFamily: "'Syne', sans-serif" }}
-          >
-            Where I've{" "}
-            <span className="text-transparent bg-clip-text bg-gradient-to-r from-violet-400 to-blue-400">
-              worked
-            </span>
-          </motion.h2>
-          <motion.p variants={fadeUp} className="text-white/40 text-lg mb-16 max-w-xl">
-            4+ years of professional experience delivering impactful frontend solutions.
-          </motion.p>
-
-          {/* Timeline */}
-          <div className="relative">
-            {/* Vertical line — grows as you scroll via GSAP ScrollTrigger */}
-            <div
-              ref={lineRef}
-              className="absolute left-6 top-0 bottom-0 w-px bg-gradient-to-b from-violet-500/40 via-blue-500/20 to-transparent hidden md:block"
-              style={{ transformOrigin: "top center" }}
-            />
-
-            <div className="space-y-8">
-              {experiences.map((exp, i) => (
-                <motion.div key={i} variants={fadeUp} className="relative md:pl-16">
-                  {/* Timeline dot */}
-                  <div className="absolute left-[18px] top-6 hidden md:block">
-                    <div className={`w-4 h-4 rounded-full border-2 ${exp.current ? "border-violet-400 bg-violet-400/30" : "border-blue-500/60 bg-blue-500/20"}`}>
-                      {exp.current && <span className="absolute inset-0 rounded-full bg-violet-400/30 animate-ping" />}
+          <ol className="space-y-8">
+            {experiences.map((exp) => (
+              <li key={exp.company} className="relative">
+                <span
+                  aria-hidden
+                  className={`absolute -left-8 sm:-left-12 top-8 w-[17px] h-[17px] rounded-full border-[3px] border-paper ${
+                    exp.current ? "bg-sun ring-4 ring-sun-soft" : "bg-teal"
+                  }`}
+                />
+                <div className="rounded-[28px] bg-card border border-line p-6 sm:p-8">
+                  <div>
+                    <div className="flex flex-wrap items-center gap-x-3 gap-y-2 mb-3">
+                      <span className="text-ink-3 tabular-nums">{exp.period}</span>
+                      {exp.current && (
+                        <span className="px-2.5 py-0.5 rounded-full bg-sun-soft text-sm font-medium">Current role</span>
+                      )}
                     </div>
-                  </div>
+                    <h3 className="text-2xl font-bold tracking-[-0.02em]">{exp.role}</h3>
+                    <p className="text-teal font-medium mt-1">
+                      {exp.company}, {exp.location}
+                    </p>
 
-                  <div className="group p-6 md:p-8 rounded-2xl border border-white/5 bg-white/[0.02] hover:border-violet-500/20 hover:bg-white/[0.035] transition-all duration-300 relative overflow-hidden">
-                    {/* Top hover accent */}
-                    <div className="absolute top-0 left-0 right-0 h-px bg-gradient-to-r from-violet-500/0 via-violet-500/60 to-violet-500/0 opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
-
-                    <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-3 mb-5">
-                      <div>
-                        <div className="flex items-center gap-2 mb-1">
-                          {exp.current && (
-                            <span className="px-2 py-0.5 text-xs font-mono text-green-400 bg-green-400/10 border border-green-400/20 rounded-full">
-                              Current
-                            </span>
-                          )}
-                        </div>
-                        <h3 className="text-white font-bold text-lg" style={{ fontFamily: "'Syne', sans-serif" }}>
-                          {exp.role}
-                        </h3>
-                        <p className="text-violet-400 text-sm font-mono mt-0.5">
-                          {exp.company}
-                          <span className="text-white/30"> · {exp.location}</span>
-                        </p>
+                    {exp.wins.length > 0 && (
+                      <div className="flex flex-wrap gap-3 mt-6">
+                        {exp.wins.map((w) => (
+                          <div key={w.l} className="tile !rounded-2xl px-4 py-3">
+                            <span className="block text-2xl font-extrabold tracking-[-0.03em]">{w.n}</span>
+                            <span className="block text-sm text-ink-2 font-normal">{w.l}</span>
+                          </div>
+                        ))}
                       </div>
-                      <span className="shrink-0 text-sm text-white/30 font-mono">{exp.period}</span>
-                    </div>
+                    )}
 
-                    <ul className="space-y-2.5">
-                      {exp.highlights.map((h, j) => (
-                        <li key={j} className="flex items-start gap-3 text-sm text-white/50 group-hover:text-white/60 transition-colors">
-                          <span className="mt-2 w-1 h-1 rounded-full bg-violet-500/60 shrink-0" />
+                    <ul className="mt-6 space-y-2.5 text-ink-2 leading-relaxed max-w-[68ch]">
+                      {exp.highlights.map((h) => (
+                        <li key={h} className="flex gap-3">
+                          <span aria-hidden className="mt-[11px] w-1.5 h-1.5 rounded-full bg-ink/30 shrink-0" />
                           {h}
                         </li>
                       ))}
                     </ul>
                   </div>
-                </motion.div>
-              ))}
-            </div>
-          </div>
-
-        </motion.div>
+                </div>
+              </li>
+            ))}
+          </ol>
+        </div>
       </div>
     </section>
   );
