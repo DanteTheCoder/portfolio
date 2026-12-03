@@ -5,14 +5,16 @@ import { FaGooglePlay } from "react-icons/fa6";
 import CountUp from "../bits/CountUp";
 import WordWheel from "../bits/WordWheel";
 import icon from "../assets/wordgetaway/icon.png";
-import s1 from "../assets/wordgetaway/shot1.png";
-import s2 from "../assets/wordgetaway/shot2.png";
-import s3 from "../assets/wordgetaway/shot3.png";
-import s4 from "../assets/wordgetaway/shot4.png";
-import s5 from "../assets/wordgetaway/shot5.png";
+import s1 from "../assets/wordgetaway/shot1.webp";
+import s2 from "../assets/wordgetaway/shot2.webp";
+import s3 from "../assets/wordgetaway/shot3.webp";
+import s4 from "../assets/wordgetaway/shot4.webp";
+import s5 from "../assets/wordgetaway/shot5.webp";
+import s6 from "../assets/wordgetaway/shot6.webp";
+import s7 from "../assets/wordgetaway/shot7.webp";
 
 const PLAY_URL = "https://play.google.com/store/apps/details?id=com.kelimeyolu.game&hl=en";
-const SHOTS = [s1, s4, s2, s3, s5];
+const SHOTS = [s1, s2, s3, s4, s5, s6, s7];
 
 const FEATURES = [
   { title: "No timers", body: "No penalties, no pressure. Play at your own pace." },
@@ -34,7 +36,7 @@ function ScreenshotFan() {
 
   return (
     <div
-      className="relative h-[460px] sm:h-[540px] w-full grid place-items-center pb-8"
+      className="relative h-[530px] sm:h-[610px] w-full grid place-items-center pb-8"
       onMouseEnter={() => setPaused(true)}
       onMouseLeave={() => setPaused(false)}
     >
@@ -46,7 +48,7 @@ function ScreenshotFan() {
             key={src}
             onClick={() => setFront((f) => (f + 1) % SHOTS.length)}
             aria-label={`Screenshot ${i + 1} of ${SHOTS.length}. Show next`}
-            className="col-start-1 row-start-1 w-[220px] sm:w-[258px] aspect-[506/900] rounded-[28px] overflow-hidden bg-card shadow-[0_30px_60px_-25px_rgba(24,38,31,0.5)] border border-white"
+            className="col-start-1 row-start-1 w-[210px] sm:w-[244px] aspect-[9/20] rounded-[28px] overflow-hidden bg-card shadow-[0_30px_60px_-25px_rgba(24,38,31,0.5)] border border-white"
             style={{ zIndex: 10 - slot }}
             animate={{
               rotate: slot === 0 ? -2 : slot === 1 ? 7 : slot === 2 ? -10 : 0,
