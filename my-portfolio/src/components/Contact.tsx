@@ -4,10 +4,12 @@ import { motion, AnimatePresence } from "framer-motion";
 import { FaGithub, FaLinkedinIn } from "react-icons/fa6";
 import Magnet from "../bits/Magnet";
 import { scrollToId } from "../lib/scroll";
+import { useI18n } from "../i18n";
 
 const EMAIL = "talhakekik@gmail.com";
 
 export default function Contact() {
+  const { t } = useI18n();
   const [copied, setCopied] = useState(false);
 
   const copy = async () => {
@@ -28,11 +30,10 @@ export default function Contact() {
 
         <div className="relative px-6 sm:px-14 pt-20 pb-10">
           <h2 className="display text-[clamp(2.8rem,8vw,6.5rem)] font-extrabold max-w-[14ch]">
-            Have a role or a project in mind?
+            {t.contact.title}
           </h2>
           <p className="mt-6 text-lg text-paper/70 max-w-[52ch]">
-            I'm open to frontend and full-stack positions in Germany and remote. Send me a note about
-            what you're building.
+            {t.contact.body}
           </p>
 
           <div className="mt-12 flex flex-wrap items-center gap-4">
@@ -41,7 +42,7 @@ export default function Contact() {
                 href={`mailto:${EMAIL}`}
                 className="inline-flex items-center h-16 px-8 rounded-full bg-sun text-ink text-lg font-semibold hover:bg-white transition-colors"
               >
-                Email me
+                {t.contact.email}
               </a>
             </Magnet>
             <button
@@ -56,7 +57,7 @@ export default function Contact() {
                   exit={{ y: -8, opacity: 0 }}
                   transition={{ duration: 0.18 }}
                 >
-                  {copied ? "Copied to clipboard" : EMAIL}
+                  {copied ? t.contact.copied : EMAIL}
                 </motion.span>
               </AnimatePresence>
             </button>
@@ -72,12 +73,12 @@ export default function Contact() {
                 className="w-11 h-11 grid place-items-center rounded-full bg-paper/10 hover:bg-paper/20 transition-colors">
                 <FaGithub />
               </a>
-              <span className="ml-3 text-paper/60">Cologne (Köln), Germany</span>
+              <span className="ml-3 text-paper/60">{t.contact.location}</span>
             </div>
             <div className="flex items-center gap-6 text-sm text-paper/50">
               <span>© {new Date().getFullYear()} Talha Kekik</span>
               <button onClick={() => scrollToId("home")} className="hover:text-paper transition-colors">
-                Back to top ↑
+                {t.contact.backToTop}
               </button>
             </div>
           </div>

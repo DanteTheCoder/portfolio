@@ -1,4 +1,6 @@
 // src/components/Marquee.tsx
+import { useI18n } from "../i18n";
+
 const WORDS = ["React", "Next.js", "TypeScript", "Tailwind CSS", "Framer Motion", "GSAP", "Headless CMS", "Stripe", "PostgreSQL", "Android"];
 
 function Row({ reverse = false, className = "" }: { reverse?: boolean; className?: string }) {
@@ -21,8 +23,9 @@ function Row({ reverse = false, className = "" }: { reverse?: boolean; className
 }
 
 export default function Marquee() {
+  const { t } = useI18n();
   return (
-    <div className="relative py-10 overflow-hidden" aria-label="Tools I use">
+    <div className="relative py-10 overflow-hidden" aria-label={t.marquee.label}>
       <Row className="bg-ink text-paper py-4 -rotate-[1.5deg] scale-[1.03]" />
       <Row reverse className="bg-sun text-ink py-4 rotate-[1deg] scale-[1.03] -mt-3" />
     </div>

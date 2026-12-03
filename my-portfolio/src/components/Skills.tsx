@@ -5,6 +5,7 @@ import {
   SiReact, SiNextdotjs, SiTypescript, SiJavascript, SiTailwindcss, SiFramer,
   SiRedux, SiPostgresql, SiPython, SiGit, SiGitlab, SiHtml5,
 } from "react-icons/si";
+import { useI18n } from "../i18n";
 
 const techLogos = [
   { node: <SiReact color="#149eca" />, title: "React", href: "https://react.dev" },
@@ -57,11 +58,12 @@ const groups = [
 ];
 
 export default function Skills() {
+  const { t } = useI18n();
   return (
     <section id="skills" className="relative py-28 bg-paper-2/60">
       <div className="max-w-6xl mx-auto px-5 sm:px-8">
-        <h2 className="display text-[clamp(2.6rem,6vw,4.5rem)] font-extrabold mb-4">My toolkit</h2>
-        <p className="text-lg text-ink-2 mb-12 max-w-[50ch]">What I reach for every day, and how well I know it.</p>
+        <h2 className="display text-[clamp(2.6rem,6vw,4.5rem)] font-extrabold mb-4">{t.skills.title}</h2>
+        <p className="text-lg text-ink-2 mb-12 max-w-[50ch]">{t.skills.sub}</p>
       </div>
 
       <div className="relative h-[72px] mb-14">
@@ -75,16 +77,16 @@ export default function Skills() {
           scaleOnHover
           fadeOut
           fadeOutColor="#eaefe7"
-          ariaLabel="Technology stack"
+          ariaLabel={t.skills.stackLabel}
         />
       </div>
 
       <div className="max-w-6xl mx-auto px-5 sm:px-8 grid md:grid-cols-3 gap-5">
-        {groups.map((g) => (
+        {groups.map((g, gi) => (
           <div key={g.label} className="rounded-[28px] bg-card border border-line p-7">
             <h3 className="font-semibold text-lg mb-6 flex items-center gap-2.5">
               <span aria-hidden className="w-3 h-3 rounded-[4px] rotate-45" style={{ background: g.color }} />
-              {g.label}
+              {t.skills.groups[gi]}
             </h3>
             <ul className="space-y-4">
               {g.skills.map((s, j) => (

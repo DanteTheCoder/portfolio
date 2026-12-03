@@ -1,6 +1,7 @@
 // src/components/Projects.tsx
 import { FaGithub } from "react-icons/fa6";
 import CardSwap, { Card } from "../bits/CardSwap";
+import { useI18n } from "../i18n";
 
 type Project = {
   title: string;
@@ -11,7 +12,7 @@ type Project = {
   link: string | null;
 };
 
-const projects: Project[] = [
+const BASE_PROJECTS: Omit<Project, "title" | "description" | "metrics">[] = [
   {
     title: "MeinJobs, job board & application tracker",
     description:
@@ -101,18 +102,20 @@ function SwapCard({ p }: { p: Project }) {
 }
 
 export default function Projects() {
+  const { t } = useI18n();
+  const projects: Project[] = BASE_PROJECTS.map((p, i) => ({ ...p, ...t.projects.items[i] }));
   return (
     <section id="projects" className="relative py-28 overflow-hidden">
       <div className="max-w-6xl mx-auto px-5 sm:px-8">
-        <h2 className="display text-[clamp(2.6rem,6vw,4.5rem)] font-extrabold mb-4">Things I've built</h2>
-        <p className="text-lg text-ink-2 mb-14 max-w-[50ch]">Products, platforms and experiments, most of them with numbers attached.</p>
+        <h2 className="display text-[clamp(2.6rem,6vw,4.5rem)] font-extrabold mb-4">{t.projects.title}</h2>
+        <p className="text-lg text-ink-2 mb-14 max-w-[50ch]">{t.projects.sub}</p>
 
         <div className="grid lg:grid-cols-[1.1fr_1fr] gap-12 items-start">
           <ul className="divide-y divide-line border-y border-line">
             {projects.map((p) => {
               const Tag = p.link ? "a" : "div";
               return (
-                <li key={p.title}>
+                <li key={p.link ?? p.color}>
                   <Tag
                     {...(p.link ? { href: p.link, target: "_blank", rel: "noopener noreferrer" } : {})}
                     className="group flex items-start gap-4 py-5 px-2 -mx-2 rounded-2xl transition-colors hover:bg-card"
@@ -124,9 +127,9 @@ export default function Projects() {
                       <span className="flex items-baseline justify-between gap-3">
                         <span className="font-semibold text-lg tracking-[-0.01em]">{p.title}</span>
                         {p.link ? (
-                          <span className="text-sm text-teal shrink-0 opacity-70 group-hover:opacity-100">Visit ↗</span>
+                          <span className="text-sm text-teal shrink-0 opacity-70 group-hover:opacity-100">{t.projects.visit}</span>
                         ) : (
-                          <span className="text-sm text-ink-3 shrink-0">Internal</span>
+                          <span className="text-sm text-ink-3 shrink-0">{t.projects.internal}</span>
                         )}
                       </span>
                       <span className="block text-ink-3 text-[15px] mt-0.5">{p.tags.slice(0, 4).join(", ")}</span>
@@ -140,7 +143,7 @@ export default function Projects() {
           <div className="relative hidden lg:block h-[460px]">
             <CardSwap width={360} height={320} cardDistance={50} verticalDistance={58} delay={4200} pauseOnHover easing="elastic" skewAmount={4}>
               {projects.map((p) => (
-                <Card key={p.title}>
+                <Card key={p.link ?? p.color}>
                   <SwapCard p={p} />
                 </Card>
               ))}
@@ -154,7 +157,7 @@ export default function Projects() {
           rel="noopener noreferrer"
           className="mt-10 inline-flex items-center gap-2 h-11 px-5 rounded-full border border-ink/20 font-medium hover:border-ink transition-colors"
         >
-          <FaGithub className="w-4 h-4" /> More on GitHub
+          <FaGithub className="w-4 h-4" /> {t.projects.more}
         </a>
       </div>
     </section>

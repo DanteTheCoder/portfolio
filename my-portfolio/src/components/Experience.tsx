@@ -2,50 +2,26 @@
 import { useEffect, useRef } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
+import { useI18n } from "../i18n";
 
 gsap.registerPlugin(ScrollTrigger);
 
-const experiences = [
-  {
-    role: "Front End Developer, React & Next.js",
-    company: "ILA Europe e.V.",
-    location: "Cologne, Germany",
-    period: "Mar 2024 – now",
-    current: true,
-    wins: [
-      { n: "+33%", l: "donations" },
-      { n: "+19%", l: "donors" },
-      { n: "+24%", l: "ad performance" },
-    ],
-    highlights: [
-      "Rebuilt the organisation's website from legacy PHP to Next.js with a fully integrated headless CMS (donations, SEO, multilingual content)",
-      "Implemented a secure user system with two-factor authentication and multi-language / multi-currency support",
-      "Developed e-commerce with PayPal & Stripe payment integration",
-      "Integrated Google & Meta marketing tools, lifting ad performance by 24%",
-      "Built an internal Next.js app for staff: donor communication over SMS and WhatsApp, plus data tracking",
-      "Wrote Python automation for media processing and internal workflows, raising efficiency by ~25%",
-      "Configured a GitLab CI/CD pipeline that removed most manual deployment work",
-      "Collaborated on data visualisation and CRM interfaces for donor management",
-    ],
-  },
-  {
-    role: "Front End Developer & Data Analyst",
-    company: "Aurora Bilişim",
-    location: "Istanbul, Turkey",
-    period: "Jun 2022 – Mar 2024",
-    current: false,
-    wins: [],
-    highlights: [
-      "Built and maintained web applications with React and Next.js, integrating RESTful APIs",
-      "Analysed and visualised data with PostgreSQL and Metabase to support business decisions",
-      "Developed interactive dashboards for internal reporting and performance tracking",
-      "Optimised UI and performance of existing web applications",
-      "Worked with design and backend teams to keep the UX consistent",
-    ],
-  },
+// Language-independent data; text comes from t.experience.items (same order).
+const BASE = [
+  { company: "ILA Europe e.V.", current: true, wins: ["+33%", "+19%", "+24%"] },
+  { company: "Aurora Bilişim", current: false, wins: [] as string[] },
 ];
 
 export default function Experience() {
+  const { t, lang } = useI18n();
+  const experiences = BASE.map((b, i) => {
+    const tx = t.experience.items[i];
+    return {
+      ...b,
+      ...tx,
+      wins: b.wins.map((n, j) => ({ n: lang === "de" ? n.replace("%", " %") : lang === "tr" ? n.replace(/(\d+)%/, "%$1") : n, l: tx.wins[j] })),
+    };
+  });
   const lineRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
@@ -66,8 +42,8 @@ export default function Experience() {
   return (
     <section id="experience" className="relative py-28 bg-paper-2/60">
       <div className="max-w-6xl mx-auto px-5 sm:px-8">
-        <h2 className="display text-[clamp(2.6rem,6vw,4.5rem)] font-extrabold mb-4">Where I've worked</h2>
-        <p className="text-lg text-ink-2 mb-16 max-w-[50ch]">Four years of shipping frontends that move real numbers.</p>
+        <h2 className="display text-[clamp(2.6rem,6vw,4.5rem)] font-extrabold mb-4">{t.experience.title}</h2>
+        <p className="text-lg text-ink-2 mb-16 max-w-[50ch]">{t.experience.sub}</p>
 
         <div className="relative pl-8 sm:pl-12">
           <div className="absolute left-[7px] sm:left-[15px] top-2 bottom-2 w-[3px] rounded-full bg-line" />
@@ -87,7 +63,7 @@ export default function Experience() {
                     <div className="flex flex-wrap items-center gap-x-3 gap-y-2 mb-3">
                       <span className="text-ink-3 tabular-nums">{exp.period}</span>
                       {exp.current && (
-                        <span className="px-2.5 py-0.5 rounded-full bg-sun-soft text-sm font-medium">Current role</span>
+                        <span className="px-2.5 py-0.5 rounded-full bg-sun-soft text-sm font-medium">{t.experience.current}</span>
                       )}
                     </div>
                     <h3 className="text-2xl font-bold tracking-[-0.02em]">{exp.role}</h3>

@@ -3,15 +3,9 @@ import { useEffect, useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { FaGithub, FaLinkedinIn } from "react-icons/fa6";
 import { scrollToId } from "../lib/scroll";
+import { useI18n, LANGS } from "../i18n";
 
-const NAV = [
-  { id: "latest-project", label: "New app" },
-  { id: "about", label: "About" },
-  { id: "experience", label: "Experience" },
-  { id: "projects", label: "Projects" },
-  { id: "skills", label: "Skills" },
-  { id: "contact", label: "Contact" },
-];
+const NAV_IDS = ["latest-project", "about", "experience", "projects", "skills", "contact"];
 
 const SOCIALS = [
   { href: "https://github.com/DanteTheCoder", label: "GitHub", Icon: FaGithub },
@@ -19,6 +13,8 @@ const SOCIALS = [
 ];
 
 export default function Navbar() {
+  const { t, lang, setLang } = useI18n();
+  const NAV = NAV_IDS.map((id) => ({ id, label: t.nav.items[id] }));
   const [active, setActive] = useState("");
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
@@ -34,7 +30,7 @@ export default function Navbar() {
       },
       { rootMargin: "-45% 0px -50% 0px" }
     );
-    ["home", ...NAV.map((n) => n.id)].forEach((id) => {
+    ["home", ...NAV_IDS].forEach((id) => {
       const el = document.getElementById(id);
       if (el) io.observe(el);
     });
@@ -67,13 +63,13 @@ export default function Navbar() {
           <button
             onClick={() => go("home")}
             className="flex items-center gap-1 pl-1"
-            aria-label="Back to top"
+            aria-label={t.nav.backToTop}
           >
             <span className="tile w-9 h-9 grid place-items-center text-[15px] !rounded-[10px]">T</span>
             <span className="tile w-9 h-9 grid place-items-center text-[15px] !rounded-[10px] -rotate-6">K</span>
           </button>
 
-          <nav className="hidden md:flex items-center gap-0.5" aria-label="Sections">
+          <nav className="hidden md:flex items-center gap-0.5" aria-label={t.nav.sections}>
             {NAV.map((item) => (
               <button
                 key={item.id}
@@ -95,6 +91,21 @@ export default function Navbar() {
           </nav>
 
           <div className="flex items-center gap-1">
+            <div role="group" aria-label={t.nav.language} className="flex items-center h-10 p-1 rounded-full bg-paper-2 text-[13px] font-semibold mr-1">
+              {LANGS.map((l) => (
+                <button
+                  key={l}
+                  onClick={() => setLang(l)}
+                  aria-pressed={lang === l}
+                  lang={l}
+                  className={`h-8 px-2.5 rounded-full uppercase transition-colors ${
+                    lang === l ? "bg-card text-ink shadow-sm" : "text-ink-3 hover:text-ink"
+                  }`}
+                >
+                  {l}
+                </button>
+              ))}
+            </div>
             {SOCIALS.map(({ href, label, Icon }) => (
               <a
                 key={label}
@@ -112,12 +123,12 @@ export default function Navbar() {
               download
               className="hidden md:inline-flex items-center px-4 h-10 rounded-full bg-ink text-paper text-[15px] font-medium hover:bg-teal transition-colors"
             >
-              Download CV
+              {t.nav.downloadCv}
             </a>
             <button
               onClick={() => setOpen((v) => !v)}
               className="md:hidden w-10 h-10 grid place-items-center rounded-full bg-ink text-paper"
-              aria-label={open ? "Close menu" : "Open menu"}
+              aria-label={open ? t.nav.closeMenu : t.nav.openMenu}
               aria-expanded={open}
             >
               <span className="relative w-4 h-3">
@@ -138,7 +149,7 @@ export default function Navbar() {
             transition={{ duration: 0.2 }}
             className="fixed top-[76px] left-4 right-4 z-40 rounded-3xl bg-card border border-line p-3 shadow-[0_30px_60px_-20px_rgba(24,38,31,0.35)] md:hidden"
           >
-            <nav className="flex flex-col" aria-label="Sections">
+            <nav className="flex flex-col" aria-label={t.nav.sections}>
               {NAV.map((item) => (
                 <button
                   key={item.id}
@@ -160,7 +171,7 @@ export default function Navbar() {
               ))}
               <a href="/CV_Talha_Kekik.pdf" download
                 className="ml-auto px-5 h-11 inline-flex items-center rounded-full bg-ink text-paper font-medium">
-                Download CV
+                {t.nav.downloadCv}
               </a>
             </div>
           </motion.div>

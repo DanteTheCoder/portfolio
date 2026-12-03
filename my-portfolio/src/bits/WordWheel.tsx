@@ -2,6 +2,7 @@
 // A playable mini letter wheel, the core mechanic of Word Getaway.
 import { useRef, useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
+import { useI18n } from "../i18n";
 
 const LETTERS = ["R", "E", "A", "C", "T"];
 const VALID = new Set([
@@ -20,6 +21,7 @@ const pos = LETTERS.map((_, i) => {
 });
 
 export default function WordWheel() {
+  const { t } = useI18n();
   const svgRef = useRef<SVGSVGElement>(null);
   const [path, setPath] = useState<number[]>([]);
   const [pointer, setPointer] = useState<{ x: number; y: number } | null>(null);
@@ -76,11 +78,11 @@ export default function WordWheel() {
   const line = path.map((i) => `${pos[i].x},${pos[i].y}`).join(" ") + (pointer ? ` ${pointer.x},${pointer.y}` : "");
 
   const message =
-    done ? "Nice. That's the whole game, plus 450 puzzles more."
-    : status === "dup" ? "Already found that one."
-    : status === "miss" ? "Not a word here. Try another path."
-    : status === "ok" ? `${GOAL - found.length} to go.`
-    : `Drag across the letters to spell ${GOAL} words.`;
+    done ? t.wheel.done
+    : status === "dup" ? t.wheel.dup
+    : status === "miss" ? t.wheel.miss
+    : status === "ok" ? t.wheel.toGo(GOAL - found.length)
+    : t.wheel.start(GOAL);
 
   return (
     <div className="flex flex-col items-center">
@@ -130,7 +132,7 @@ export default function WordWheel() {
         onPointerUp={onUp}
         onPointerCancel={onUp}
         role="application"
-        aria-label={`Letter wheel with letters ${LETTERS.join(", ")}. ${message}`}
+        aria-label={t.wheel.aria(LETTERS.join(", "), message)}
       >
         <circle cx={SIZE / 2} cy={SIZE / 2} r={SIZE / 2 - 4} fill="#fbfcf9" stroke="rgba(24,38,31,0.1)" />
         {path.length > 0 && (

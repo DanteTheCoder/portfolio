@@ -12,18 +12,13 @@ import s4 from "../assets/wordgetaway/shot4.webp";
 import s5 from "../assets/wordgetaway/shot5.webp";
 import s6 from "../assets/wordgetaway/shot6.webp";
 import s7 from "../assets/wordgetaway/shot7.webp";
+import { useI18n } from "../i18n";
 
 const PLAY_URL = "https://play.google.com/store/apps/details?id=com.kelimeyolu.game&hl=en";
 const SHOTS = [s1, s2, s3, s4, s5, s6, s7];
 
-const FEATURES = [
-  { title: "No timers", body: "No penalties, no pressure. Play at your own pace." },
-  { title: "Daily puzzle", body: "A fresh puzzle every day, a lucky spin and bonus words." },
-  { title: "Hints & shuffle", body: "Stuck? Reveal a letter or shuffle the wheel." },
-  { title: "Watercolor cities", body: "Each city is revealed with hand-painted style art." },
-];
-
 function ScreenshotFan() {
+  const { t } = useI18n();
   const [front, setFront] = useState(0);
   const [paused, setPaused] = useState(false);
   const reduce = useReducedMotion();
@@ -47,7 +42,7 @@ function ScreenshotFan() {
           <motion.button
             key={src}
             onClick={() => setFront((f) => (f + 1) % SHOTS.length)}
-            aria-label={`Screenshot ${i + 1} of ${SHOTS.length}. Show next`}
+            aria-label={t.latest.shotNext(i + 1, SHOTS.length)}
             className="col-start-1 row-start-1 w-[210px] sm:w-[244px] aspect-[9/20] rounded-[28px] overflow-hidden bg-card shadow-[0_30px_60px_-25px_rgba(24,38,31,0.5)] border border-white"
             style={{ zIndex: 10 - slot }}
             animate={{
@@ -60,7 +55,7 @@ function ScreenshotFan() {
             transition={{ type: "spring", stiffness: 160, damping: 20 }}
             tabIndex={slot === 0 ? 0 : -1}
           >
-            <img src={src} alt={`Word Getaway screenshot ${i + 1}`} className="w-full h-full object-cover" draggable={false} />
+            <img src={src} alt={t.latest.shotAlt(i + 1)} className="w-full h-full object-cover" draggable={false} />
           </motion.button>
         );
       })}
@@ -69,7 +64,7 @@ function ScreenshotFan() {
           <button
             key={i}
             onClick={() => setFront(i)}
-            aria-label={`Show screenshot ${i + 1}`}
+            aria-label={t.latest.shotShow(i + 1)}
             className={`h-2 rounded-full transition-all ${i === front ? "w-6 bg-ink" : "w-2 bg-ink/25"}`}
           />
         ))}
@@ -79,6 +74,7 @@ function ScreenshotFan() {
 }
 
 export default function LatestProject() {
+  const { t } = useI18n();
   return (
     <section id="latest-project" className="relative px-3 sm:px-5 py-16">
       <div className="relative max-w-7xl mx-auto rounded-[40px] overflow-hidden bg-[linear-gradient(160deg,#fbf1dc_0%,#eef3e6_45%,#dcece6_100%)] border border-line">
@@ -89,7 +85,7 @@ export default function LatestProject() {
             <div className="flex items-center gap-4 mb-8">
               <motion.img
                 src={icon}
-                alt="Word Getaway app icon"
+                alt={t.latest.iconAlt}
                 className="w-20 h-20 rounded-[22px] shadow-[0_14px_30px_-12px_rgba(24,38,31,0.5)]"
                 initial={{ rotate: -12, scale: 0.7, opacity: 0 }}
                 whileInView={{ rotate: -4, scale: 1, opacity: 1 }}
@@ -97,25 +93,23 @@ export default function LatestProject() {
                 transition={{ type: "spring", stiffness: 200, damping: 14 }}
               />
               <div>
-                <p className="text-teal font-semibold">Latest project, out now</p>
-                <p className="text-ink-2">Android word puzzle, built as Kelimeyolu</p>
+                <p className="text-teal font-semibold">{t.latest.eyebrow}</p>
+                <p className="text-ink-2">{t.latest.sub}</p>
               </div>
             </div>
 
             <h2 className="display text-[clamp(2.6rem,6vw,4.75rem)] font-extrabold mb-6">
-              Word Getaway, our first Android game
+              {t.latest.title}
             </h2>
             <p className="text-lg text-ink-2 leading-relaxed max-w-[52ch] mb-10">
-              Swipe letters to find words, fill the crossword and travel through the world's most
-              beautiful cities, one puzzle at a time. We designed it to be calm: from Istanbul to Rome,
-              Cairo to Kyoto, with nothing ticking in the corner.
+              {t.latest.body}
             </p>
 
             <dl className="grid grid-cols-3 gap-4 max-w-md mb-10">
               {[
-                { n: 450, label: "puzzles" },
-                { n: 63, label: "cities" },
-                { n: 7, label: "countries" },
+                { n: 450, label: t.latest.stats.puzzles },
+                { n: 63, label: t.latest.stats.cities },
+                { n: 7, label: t.latest.stats.countries },
               ].map((s) => (
                 <div key={s.label}>
                   <dt className="sr-only">{s.label}</dt>
@@ -135,7 +129,7 @@ export default function LatestProject() {
             >
               <FaGooglePlay className="w-5 h-5 transition-transform group-hover:scale-110" />
               <span className="leading-tight text-left">
-                <span className="block text-[11px] opacity-70">Get it on</span>
+                <span className="block text-[11px] opacity-70">{t.latest.getItOn}</span>
                 <span className="block text-lg font-semibold">Google Play</span>
               </span>
             </a>
@@ -148,14 +142,13 @@ export default function LatestProject() {
         <div className="relative grid md:grid-cols-[1fr_auto] gap-10 items-center mx-3 sm:mx-5 mb-3 sm:mb-5 p-6 sm:p-10 rounded-[30px] bg-card/85 backdrop-blur border border-line">
           <div>
             <h3 className="text-[clamp(1.6rem,3vw,2.25rem)] font-bold tracking-[-0.03em] leading-tight mb-3">
-              Try the core move right here
+              {t.latest.tryTitle}
             </h3>
             <p className="text-ink-2 leading-relaxed max-w-[48ch] mb-8">
-              The whole game is one gesture: drag through the letters on the wheel to spell a word.
-              This little version only knows the letters in REACT.
+              {t.latest.tryBody}
             </p>
             <ul className="grid sm:grid-cols-2 gap-x-8 gap-y-5">
-              {FEATURES.map((f) => (
+              {t.latest.features.map((f) => (
                 <li key={f.title} className="flex gap-3">
                   <span aria-hidden className="mt-1.5 w-2.5 h-2.5 rounded-full bg-sun ring-4 ring-sun-soft shrink-0" />
                   <span>

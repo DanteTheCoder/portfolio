@@ -4,15 +4,10 @@ import ProfileCard from "../bits/ProfileCard";
 import talhaImg from "../assets/talha3.png";
 import iconPattern from "../assets/iconpattern.png";
 import grainUrl from "../assets/grain.webp";
-
-const FACTS = [
-  { k: "Based in", v: "Cologne (Köln), Germany" },
-  { k: "Experience", v: "4+ years, React & Next.js" },
-  { k: "Studied", v: "B.Sc. Computer Science, METU Ankara (2017–2021, GPA 3.29)" },
-  { k: "Speaks", v: "Turkish (native), English (professional), German (learning)" },
-];
+import { useI18n } from "../i18n";
 
 export default function About() {
+  const { t } = useI18n();
   return (
     <section id="about" className="relative py-28">
       <div className="max-w-6xl mx-auto px-5 sm:px-8 grid lg:grid-cols-[auto_1fr] gap-14 lg:gap-20 items-center">
@@ -25,7 +20,7 @@ export default function About() {
         >
           <ProfileCard
             name="Talha Kekik"
-            title="Software Engineer"
+            title={t.about.cardTitle}
             avatarUrl={talhaImg}
             showUserInfo={false}
             enableTilt
@@ -39,21 +34,14 @@ export default function About() {
         </motion.div>
 
         <div>
-          <h2 className="display text-[clamp(2.6rem,6vw,4.5rem)] font-extrabold mb-8">A bit about me</h2>
+          <h2 className="display text-[clamp(2.6rem,6vw,4.5rem)] font-extrabold mb-8">{t.about.title}</h2>
           <div className="space-y-5 text-lg leading-relaxed text-ink-2 max-w-[60ch]">
-            <p>
-              I'm a frontend developer with 4+ years of building responsive, modern web apps with React and
-              Next.js. Most of my work ships end to end: e-commerce and payments, headless CMS sites, and
-              dashboards people use every day.
-            </p>
-            <p>
-              I care about clean UI and fast pages, and I think good software should be technically sound and
-              a pleasure to use. Lately that has meant designing a calm word game for Android.
-            </p>
+            <p>{t.about.p1}</p>
+            <p>{t.about.p2}</p>
           </div>
 
           <dl className="mt-10 grid sm:grid-cols-2 gap-px bg-line rounded-3xl overflow-hidden border border-line">
-            {FACTS.map((f) => (
+            {t.about.facts.map((f) => (
               <div key={f.k} className="bg-card p-5">
                 <dt className="text-sm text-ink-3 mb-1">{f.k}</dt>
                 <dd className="font-medium">{f.v}</dd>

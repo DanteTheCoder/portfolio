@@ -5,19 +5,20 @@ import NameTiles from "../bits/NameTiles";
 import DotField from "../bits/DotField";
 import appIcon from "../assets/wordgetaway/icon.png";
 import { scrollToId } from "../lib/scroll";
-
-const ROLES = ["React & Next.js apps", "headless CMS sites", "data dashboards", "a word game for Android"];
+import { useI18n } from "../i18n";
 
 const ease = [0.22, 1, 0.36, 1] as const;
 
 export default function Hero() {
+  const { t } = useI18n();
+  const ROLES = t.hero.roles;
   const [role, setRole] = useState(0);
   const reduce = useReducedMotion();
 
   useEffect(() => {
     const id = setInterval(() => setRole((r) => (r + 1) % ROLES.length), 2400);
     return () => clearInterval(id);
-  }, []);
+  }, [ROLES.length]);
 
   return (
     <section id="home" className="relative min-h-[100svh] flex items-center overflow-hidden">
@@ -39,11 +40,11 @@ export default function Hero() {
             <span className="absolute inset-0 rounded-full bg-teal opacity-60 animate-ping" />
             <span className="relative w-2.5 h-2.5 rounded-full bg-teal" />
           </span>
-          Open to frontend roles in Germany and remote
+          {t.hero.badge}
         </motion.p>
 
         <div className="[--tile:clamp(48px,11.5vw,112px)]">
-          <h1 className="sr-only">Talha Kekik, frontend developer</h1>
+          <h1 className="sr-only">{t.hero.h1}</h1>
           <NameTiles />
         </div>
 
@@ -55,18 +56,18 @@ export default function Hero() {
               transition={{ delay: reduce ? 0 : 2.4, duration: 0.7, ease }}
               className="text-[clamp(1.35rem,2.6vw,2rem)] leading-[1.25] font-medium tracking-[-0.02em] max-w-[30ch]"
             >
-              Frontend developer in Cologne. I build{" "}
+              {t.hero.lead}{" "}
               <span className="relative inline-grid align-bottom">
                 <AnimatePresence mode="wait">
                   <motion.span
-                    key={role}
+                    key={`${t.hero.lead}-${role}`}
                     initial={{ y: "60%", opacity: 0 }}
                     animate={{ y: 0, opacity: 1 }}
                     exit={{ y: "-60%", opacity: 0 }}
                     transition={{ duration: 0.35, ease }}
                     className="text-teal whitespace-nowrap"
                   >
-                    {ROLES[role]}
+                    {ROLES[role % ROLES.length]}
                   </motion.span>
                 </AnimatePresence>
               </span>
@@ -82,14 +83,14 @@ export default function Hero() {
                 onClick={() => scrollToId("projects")}
                 className="group inline-flex items-center gap-2 h-12 px-6 rounded-full bg-ink text-paper font-medium hover:bg-teal transition-colors"
               >
-                See my work
+                {t.hero.seeWork}
                 <span className="inline-block transition-transform group-hover:translate-y-0.5">↓</span>
               </button>
               <button
                 onClick={() => scrollToId("contact")}
                 className="inline-flex items-center h-12 px-6 rounded-full border border-ink/20 bg-card/60 backdrop-blur font-medium hover:border-ink transition-colors"
               >
-                Get in touch
+                {t.hero.getInTouch}
               </button>
             </motion.div>
           </div>
@@ -105,9 +106,9 @@ export default function Hero() {
           >
             <img src={appIcon} alt="" className="w-16 h-16 rounded-[18px]" />
             <span>
-              <span className="block text-[13px] text-teal font-semibold">Just released</span>
+              <span className="block text-[13px] text-teal font-semibold">{t.hero.justReleased}</span>
               <span className="block text-lg font-semibold leading-tight">Word Getaway</span>
-              <span className="block text-sm text-ink-3">Our word game on Google Play</span>
+              <span className="block text-sm text-ink-3">{t.hero.onPlay}</span>
             </span>
           </motion.button>
         </div>
